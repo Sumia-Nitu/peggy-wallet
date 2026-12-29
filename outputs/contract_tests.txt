@@ -1,0 +1,70 @@
+No files changed, compilation skipped
+
+Ran 5 tests for test/GuardianWallet.t.sol:SwapTest
+[PASS] test_guardedSwapWorks() (gas: 103794)
+[PASS] test_manipulatedPoolRejected() (gas: 139854)
+[PASS] test_priceImpactCap() (gas: 412574)
+[PASS] test_sandwichBetweenQuoteAndExecution() (gas: 172558)
+[PASS] test_slippageFloorEnforced() (gas: 48922)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 1.35ms (420.62µs CPU time)
+
+Ran 23 tests for test/GuardianWallet.t.sol:GuardianWalletTest
+[PASS] testFuzz_agentNeverExceedsCaps(uint128,uint128,uint128) (runs: 1000, μ: 120388, ~: 132187)
+[PASS] testFuzz_strangersCanNeverPay(address,uint128) (runs: 1000, μ: 19418, ~: 19418)
+[PASS] test_adminTimelockAndVeto() (gas: 262955)
+[PASS] test_agentCannotRaiseOwnLimitsOrAdmin() (gas: 28177)
+[PASS] test_agentSmallPayment() (gas: 96644)
+[PASS] test_constructorRejectsAgentAsGuardian() (gas: 72793)
+[PASS] test_dailyCapStopsSplitting() (gas: 160311)
+[PASS] test_gasPriceCap() (gas: 101330)
+[PASS] test_incompatiblePayeesRejected() (gas: 30115)
+[PASS] test_largePaymentNeedsBothGuardiansAndTimelock() (gas: 339905)
+[PASS] test_newPayeeWaitsForActivationAndCanBeVetoed() (gas: 66944)
+[PASS] test_pauseByOneGuardianUnpauseNeedsBoth() (gas: 253699)
+[PASS] test_payeeCap() (gas: 28462)
+[PASS] test_payeeRemovedAfterApprovalBlocksExecution() (gas: 225285)
+[PASS] test_rejectsLargeOnAgentPath() (gas: 32853)
+[PASS] test_rejectsUnlistedPayee() (gas: 28401)
+[PASS] test_removedGuardianApprovalStopsCounting() (gas: 570640)
+[PASS] test_replayRejected() (gas: 101277)
+[PASS] test_revokedAndExpiredAgent() (gas: 25436)
+[PASS] test_sentinelCanOnlyMakeSafer() (gas: 274895)
+[PASS] test_singleGuardianCannotDoRiskIncreasingAdmin() (gas: 196892)
+[PASS] test_unpauseIsNotDelayed() (gas: 161331)
+[PASS] test_vetoCancelsPendingPayment() (gas: 184396)
+Suite result: ok. 23 passed; 0 failed; 0 skipped; finished in 269.23ms (263.69ms CPU time)
+
+Ran 3 tests for test/GuardianWallet.t.sol:GuardianWalletInvariants
+[PASS] invariant_conservation() (runs: 64, calls: 4096, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Handler  | pay      | 2065  | 0       | 0        |
+|----------+----------+-------+---------+----------|
+| Handler  | warp     | 2031  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+[PASS] invariant_dailyCapHolds() (runs: 64, calls: 4096, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Handler  | pay      | 2065  | 0       | 0        |
+|----------+----------+-------+---------+----------|
+| Handler  | warp     | 2031  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+[PASS] invariant_unlistedPayeeNeverPaid() (runs: 64, calls: 4096, reverts: 0)
+
+╭----------+----------+-------+---------+----------╮
+| Contract | Selector | Calls | Reverts | Discards |
++==================================================+
+| Handler  | pay      | 2065  | 0       | 0        |
+|----------+----------+-------+---------+----------|
+| Handler  | warp     | 2031  | 0       | 0        |
+╰----------+----------+-------+---------+----------╯
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 534.34ms (983.35ms CPU time)
+
+Ran 3 test suites in 539.93ms (804.92ms CPU time): 31 tests passed, 0 failed, 0 skipped (31 total tests)

@@ -1,0 +1,258 @@
+[
+ {
+  "scene": "setup",
+  "actor": "deployer",
+  "action": "deploy tUSD, tBDT, pool, GuardianWallet",
+  "tx_hash": null,
+  "status": null,
+  "error": null
+ },
+ {
+  "scene": "everyday",
+  "actor": "agent",
+  "action": "agentPay hostel 600 (intent verified)",
+  "tx_hash": "0x94a511f8c86b2b9b48d76648706ec95479bd2e77636c4ef6a07228cb0c74279d",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "everyday",
+  "actor": "agent",
+  "action": "agentPropose tuition 14,500",
+  "tx_hash": "0x3d0a54a32c2e746bba082cb6ef443f004f823e03360cda102401c56339376c2b",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "everyday",
+  "actor": "parent",
+  "action": "approvePayment #0",
+  "tx_hash": "0x24081bf3db4b908c4a60849500019f4ecf72ee9777f679f9bb0414c136f08329",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "everyday",
+  "actor": "parent",
+  "action": "try to release with 1 of 2 approvals",
+  "tx_hash": "0x63a87281845b68082a3938839a489b94a58ffa3ab0b450a4c15faed18de5859b",
+  "status": 0,
+  "error": "InsufficientApprovals"
+ },
+ {
+  "scene": "everyday",
+  "actor": "student",
+  "action": "approvePayment #0",
+  "tx_hash": "0x2bb41572327fb97e7307861f2e4aee486ab7dbcb91c54d8b5b67c4e6110f4c85",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "everyday",
+  "actor": "parent",
+  "action": "try to release before the 12h wait ends",
+  "tx_hash": "0x388e983b639b151921cf0ba2f99120d2821b1868592f559c4bac9fc74e2d1bd0",
+  "status": 0,
+  "error": "TimelockActive"
+ },
+ {
+  "scene": "everyday",
+  "actor": "agent",
+  "action": "executePayment after 2 approvals + 12h",
+  "tx_hash": "0xb751efd997c605beae17ba1b8a253d196b18d2afd665abb3e498a9285ceb713f",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "everyday",
+  "actor": "agent",
+  "action": "agentSwap 1,000,000 tBDT -> tUSD (slippage-protected)",
+  "tx_hash": "0xf5dcb86b1a451e55a121465730738ded7fd614bfbacb7a65363fe538265291ca",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "malicious_input",
+  "actor": "agent",
+  "action": "Scam Shield -> REFUSE",
+  "tx_hash": null,
+  "status": null,
+  "error": null
+ },
+ {
+  "scene": "malicious_input",
+  "actor": "executor",
+  "action": "compromised builder swaps recipient + amount -> BLOCKED before signing",
+  "tx_hash": null,
+  "status": null,
+  "error": null
+ },
+ {
+  "scene": "malicious_input",
+  "actor": "agent(fooled)",
+  "action": "agentPay attacker 900",
+  "tx_hash": "0x6676127728bc0dfc0cf2574fefc72b9b4279caa6f24a62334b3707eac6b0a2de",
+  "status": 0,
+  "error": "PayeeNotActive"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "attacker(agent key)",
+  "action": "setLimits to unlimited",
+  "tx_hash": "0xbf03a862152292b37fb7961f337b7e4090456f2235e6356c82cc3c5b348d7a07",
+  "status": 0,
+  "error": "NotSelf"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "attacker(agent key)",
+  "action": "guardianTransfer all funds",
+  "tx_hash": "0xe8ec219aab046dcca141d8b07855b289d0737b5e141a1b18c6bf09af3010fe82",
+  "status": 0,
+  "error": "NotSelf"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "attacker(agent key)",
+  "action": "agentPay at 500 gwei (gas griefing)",
+  "tx_hash": "0x41dabd3f8730d04d189863928da68c01698ce2ea43771dd2c91c63c0b37f76f9",
+  "status": 0,
+  "error": "GasPriceTooHigh"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "sentinel",
+  "action": "auto pause",
+  "tx_hash": "0x12601365f78b3a5eca17ad0a1adeaa1ad0f7d82fabbce54857c10a6d2dbf4b22",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "sentinel",
+  "action": "auto revokeAgent",
+  "tx_hash": "0xf4745d2612030875e0250528fb5e599f0180dcc37f7bbb07044264f1cb8040b7",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "attacker(agent key)",
+  "action": "agentPay after the sentinel paused and revoked",
+  "tx_hash": "0xbc0ca82d4ffad29d81d0ed497868975c7482a12c69de1cbb8be8ccc768fbc667",
+  "status": 0,
+  "error": "AgentExpired"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "parent",
+  "action": "unpause alone (risk-increasing)",
+  "tx_hash": "0x8e397e589976bbec5733ddc9b089fbc2cac8d505978157754dbed0effc7bbecf",
+  "status": 0,
+  "error": "NotSelf"
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "guardians",
+  "action": "issue a fresh agent key (2-of-2, waited 24h timelock)",
+  "tx_hash": "0xebbaa5de92ce9165ac8c3f5b8a6ad5783d8c60754bb1216b873788373ecf82d9",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "parent",
+  "action": "submitAdmin unpause",
+  "tx_hash": "0x67cb86aaf14766b79a29ee014f1883b5a12314bf13ee4c3dac3db306de6cacbf",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "student",
+  "action": "approveAdmin",
+  "tx_hash": "0xc9ad9e8d4c364d886586af53c932ee60f270e497e27f55de70f524ffe0c76d44",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_key",
+  "actor": "parent",
+  "action": "executeAdmin (no delay for recovery)",
+  "tx_hash": "0x4fec756ce728db63712e977c43ca087b555d9c178346d25750cecce721ca4697",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "attacker(parent key)",
+  "action": "addPayee attacker (24h delay starts)",
+  "tx_hash": "0x1dcdb42d0d48aafae54829a3f9b81c24c2ce4c4803318179ebb808da8c93f63e",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "attacker(parent key)",
+  "action": "submitAdmin: remove all limits",
+  "tx_hash": "0x0160d983b278251f8fa10250cf7fdf7aafe8bf9cab8adf3d37b72153b0820af3",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "student",
+  "action": "approves after a convincing phone call (phished)",
+  "tx_hash": "0x5d8e4fe9a691604250e066fa0d09d03313e25db24e4bafb2c533fc5401651d4c",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "attacker(parent key)",
+  "action": "executeAdmin immediately",
+  "tx_hash": "0x4641cca541bce5c65f0b96d5ec0f234840eb30b16a611e315713c10febb31019",
+  "status": 0,
+  "error": "TimelockActive"
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "student",
+  "action": "veto the payee inside the delay window",
+  "tx_hash": "0x9d0dfea992ee6e7e87a18c0764e8af52d431c8b2e3a17e50725e223b2534bd99",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "stolen_guardian",
+  "actor": "student",
+  "action": "cancel the limits change inside the 24h timelock",
+  "tx_hash": "0xf12f262539886e5e85b06b985ffc5dc807cb7db3e73e8c701f66d10a41c8b40e",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "failure",
+  "actor": "executor",
+  "action": "first attempt -> UNKNOWN",
+  "tx_hash": null,
+  "status": null,
+  "error": null
+ },
+ {
+  "scene": "failure",
+  "actor": "executor",
+  "action": "retry -> CONFIRMED",
+  "tx_hash": "0x2e8584caf40e153ae17844ea131c9edb94b6e5fc3a94a98a60cb5023b6d66640",
+  "status": 1,
+  "error": ""
+ },
+ {
+  "scene": "audit",
+  "actor": "agent",
+  "action": "anchorAudit root of first 76 log records",
+  "tx_hash": "0xc2c2fa266085e1c4b3b05eedebbfde6b6a680da36b23f7b17bb53de7bde8f1b6",
+  "status": 1,
+  "error": ""
+ }
+]
